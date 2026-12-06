@@ -13,65 +13,66 @@ SMS or a Bangla voice call.
 
 ## 🔗 Live prototype
 
-**Live app (Streamlit):** https://krishiradar-frkojjcqjjluxs7ymfjqfg.streamlit.app/
-**Interactive UI v2 (GitHub Pages):** https://<username>.github.io/krishiradar/
+- **Web app:** https://rafiqul-islam12.github.io/krishiradar/
+- **Streamlit app:** https://krishiradar-frkojjcqjjluxs7ymfjqfg.streamlit.app/
 
-Static frontend only, pre-set demo data — no backend or AI code before 11 Dec (Round 1 rule).
+![KrishiRadar overview](screenshots/home.png)
 
-Pages: Overview · Farmer app (Bangla voice + IVR) · Dealer crop clinic · Extension officer · Outbreak radar · AI & architecture · Impact & business.
+## What the prototype shows
 
-![Overview](screenshots/home.png)
-
-## This repository (Round 1)
-
-This is the **Round 1 interactive UI prototype**. In line with the Aethermind 2026 rules it
-is **frontend / UI only**:
-
-- no backend, no database, no API integration and no AI/ML model code;
-- every diagnosis, risk score, transcript and chart uses **pre-set demo data** that shows the
-  planned user flows;
-- the real models, backend and integrations are built in the 10-day build round
-  (from 11 December 2026, 12:00 PM).
-
-### What the prototype shows
-
-| Screen | Flow |
+| Page | Flow |
 |---|---|
-| 🏠 Overview | Product, five layers (Detect · Map · Predict · Alert · Learn), 60-second demo guide |
-| 🧑‍🌾 Farmer app (Bangla) | Voice complaint in colloquial Bangla → ASR → dialect correction → symptom schema → follow-up question → spoken advice; IVR flow for button phones; area risk; field registration; SMS inbox |
-| 🏪 Dealer crop clinic | Leaf scan → image gate (blur / not a leaf) → disease confidence → severity overlay and % leaf area → dose card; "I'm not sure" routing; 7-day follow-up |
+| 🏠 Overview | Problem, five layers (Detect · Map · Predict · Alert · Learn), season timeline, users, architecture |
+| 🧑‍🌾 Farmer app | Bangla voice complaint → speech-to-text → dialect correction → symptom extraction → follow-up question → spoken advice; IVR for button phones; area risk; SMS inbox |
+| 🏪 Dealer crop clinic | Leaf scan → image check (blur / not a leaf) → disease confidence → severity % and lesion overlay → dose card; "I'm not sure" routing; 7-day follow-up |
 | 🛡️ Extension officer | Verification queue for low-confidence cases; approval of every mass alert |
-| 🗺️ Outbreak radar | Upazila risk map with season replay slider, "why this risk" drivers, demand forecast for companies, product-quality (possible fake batch) flags |
-| 📈 Impact & business | SDG 2.4 KPIs, revenue streams, year-3 unit economics, roadmap |
+| 🗺️ Outbreak radar | Upazila risk map with season replay, "why this risk" drivers, demand forecast, failing-batch detection |
+| 🤖 AI & architecture | Image, voice and risk pipelines; responsible-AI design; model targets; data sources |
+| 📈 Impact & business | SDG 2.4 KPIs, revenue streams, unit economics, go-to-market, roadmap, team |
 
 ## Run locally
+
+Open `docs/index.html` in any browser — no installation needed.
+
+Or with Streamlit:
 
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Deploy on Streamlit Community Cloud
+## Repository structure
 
-1. Push this folder to a **public** GitHub repository (created on or after 25 Nov 2026).
-2. Go to <https://share.streamlit.io> → **Create app** → choose the repository, branch `main`,
-   main file `app.py` → **Deploy**.
-3. Use the resulting `*.streamlit.app` link as the "Basic Frontend Mockup / Prototype" link.
+```
+app.py            Streamlit app (shows the web app)
+docs/index.html   Web app (served by GitHub Pages)
+frontend/src/     Source: index.html, styles.css, data.js, app.js
+frontend/tools/   bundle.py — rebuilds docs/index.html from the source
+screenshots/      Screenshots
+```
 
-## Planned stack (build round)
+## Proposed stack
 
-React + Vite PWA (offline-first) · onnxruntime-web · FastAPI · PostgreSQL + PostGIS ·
-PyTorch (EfficientNet, U-Net) · LightGBM + SHAP · fine-tuned Whisper ASR + Bangla TTS ·
-Leaflet · Open-Meteo · bulk-SMS gateway and IVR.
+| Layer | Technology |
+|---|---|
+| Farmer, dealer & officer app | React + Vite PWA (offline-first), onnxruntime-web for on-device AI |
+| Partner dashboard | React, Leaflet maps |
+| Backend | FastAPI (Python) |
+| Database | PostgreSQL + PostGIS |
+| Disease detection | PyTorch — EfficientNet / MobileNet (on phone), ConvNeXt (server) |
+| Severity measurement | U-Net lesion segmentation |
+| Uncertainty | Temperature scaling + OOD score → extension-officer review |
+| Bangla voice | Fine-tuned Whisper ASR, agri-lexicon, Bangla TTS |
+| Outbreak risk | LightGBM + SHAP explanations |
+| Weather & maps | Open-Meteo API, HDX administrative boundaries |
+| Alerts | Bulk-SMS gateway, IVR voice calls, push notifications |
 
-## AI tools, APIs and open-source libraries used (as required by Section 7)
+## AI tools, APIs and open-source libraries
 
-- **Claude (Anthropic)** — AI assistant used to help draft the UI prototype code (`docs/`, `frontend/`, `app.py`),
-  the pre-set demo data and this documentation. The team reviewed and edited all output.
-- **No AI model, API or backend runs in this Round 1 prototype.** All results shown are pre-set demo data.
-  The models described (EfficientNet, U-Net, Whisper, LightGBM, etc.) are planned for the build round (from 11 Dec).
+- **AI tools used:** Claude (Anthropic) — coding and documentation assistant.
+- **Planned AI models:** EfficientNet / MobileNet, U-Net, Whisper ASR, LightGBM + SHAP (see Proposed stack).
+- **APIs:** Open-Meteo (weather), SMS gateway and IVR (alerts).
 - **Open-source libraries:** Streamlit, pandas, NumPy, Altair (Vega-Lite), pydeck (deck.gl), Pillow.
-- **Map tiles:** CARTO basemap via pydeck (Streamlit version only, display only).
 - **Fonts:** Inter, Space Grotesk, Hind Siliguri, JetBrains Mono (Google Fonts, OFL).
 
 ## License
