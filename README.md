@@ -11,6 +11,17 @@ disease, measures how far it has spread on the leaf, says "I'm not sure" when it
 predicts where an outbreak will strike next, and warns farmers days in advance by app,
 SMS or a Bangla voice call.
 
+## 🔗 Live prototype
+
+**Live app (Streamlit):** https://krishiradar-frkojjcqjjluxs7ymfjqfg.streamlit.app/
+**Interactive UI v2 (GitHub Pages):** https://<username>.github.io/krishiradar/
+
+Static frontend only, pre-set demo data — no backend or AI code before 11 Dec (Round 1 rule).
+
+Pages: Overview · Farmer app (Bangla voice + IVR) · Dealer crop clinic · Extension officer · Outbreak radar · AI & architecture · Impact & business.
+
+![Overview](screenshots/home.png)
+
 ## This repository (Round 1)
 
 This is the **Round 1 interactive UI prototype**. In line with the Aethermind 2026 rules it
@@ -55,13 +66,13 @@ Leaflet · Open-Meteo · bulk-SMS gateway and IVR.
 
 ## AI tools, APIs and open-source libraries used (as required by Section 7)
 
-- **AI coding assistant:** Claude (Anthropic) was used to help draft this prototype's UI code
-  and documentation. The team reviewed and edited the output.
+- **Claude (Anthropic)** — AI assistant used to help draft the UI prototype code (`docs/`, `frontend/`, `app.py`),
+  the pre-set demo data and this documentation. The team reviewed and edited all output.
+- **No AI model, API or backend runs in this Round 1 prototype.** All results shown are pre-set demo data.
+  The models described (EfficientNet, U-Net, Whisper, LightGBM, etc.) are planned for the build round (from 11 Dec).
 - **Open-source libraries:** Streamlit, pandas, NumPy, Altair (Vega-Lite), pydeck (deck.gl), Pillow.
-- **Map tiles:** CARTO basemap via pydeck (display only).
-- **Fonts:** Inter and Hind Siliguri (Google Fonts).
-- **External APIs:** none in this prototype.
-- **AI-generated images or video:** none. Leaf images are drawn programmatically for the demo.
+- **Map tiles:** CARTO basemap via pydeck (Streamlit version only, display only).
+- **Fonts:** Inter, Space Grotesk, Hind Siliguri, JetBrains Mono (Google Fonts, OFL).
 
 ## License
 

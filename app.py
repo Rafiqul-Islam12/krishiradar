@@ -954,3 +954,6 @@ elif page.startswith("🗺"):
     page_radar()
 else:
     page_impact()
+
+from streamlit_ui_tab import show_new_ui
+show_new_ui()
